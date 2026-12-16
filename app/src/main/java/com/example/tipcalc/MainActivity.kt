@@ -30,6 +30,7 @@ class MainActivity : ComponentActivity() {
 fun TipCalculatorScreen() {
     var billText by remember { mutableStateOf("") }
     var dishesText by remember { mutableStateOf("") }
+    var tipPercent by remember { mutableFloatStateOf(10f) }
 
     Column(
         modifier = Modifier
@@ -62,6 +63,15 @@ fun TipCalculatorScreen() {
                 keyboardType = KeyboardType.Number
             ),
             singleLine = true
+        )
+
+        Text("Процент чаевых: ${tipPercent.toInt()}%")
+
+        Slider(
+            value = tipPercent,
+            onValueChange = { tipPercent = it },
+            valueRange = 0f..25f,
+            steps = 4
         )
     }
 }
