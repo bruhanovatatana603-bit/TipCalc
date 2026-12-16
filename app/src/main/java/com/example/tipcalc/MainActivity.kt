@@ -26,11 +26,24 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+fun calculateDiscountPercent(dishes: Int): Int {
+    return when {
+        dishes in 1..2 -> 3
+        dishes in 3..5 -> 5
+        dishes in 6..10 -> 7
+        dishes > 10 -> 10
+        else -> 0
+    }
+}
+
 @Composable
 fun TipCalculatorScreen() {
     var billText by remember { mutableStateOf("") }
     var dishesText by remember { mutableStateOf("") }
     var tipPercent by remember { mutableFloatStateOf(10f) }
+
+    val dishes = dishesText.toIntOrNull() ?: 0
+    val discountPercent = calculateDiscountPercent(dishes)
 
     Column(
         modifier = Modifier
@@ -73,5 +86,22 @@ fun TipCalculatorScreen() {
             valueRange = 0f..25f,
             steps = 4
         )
+
+        Text(
+            text = "Скидка за количество блюд",
+            fontWeight = FontWeight.Bold
+        )
+
+        listOf(3, 5, 7, 10).forEach { percent ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RadioButton(
+                    selected = discountPercent == percent,
+                    onClick = null
+                )
+                Text("$percent%")
+            }
+        }
     }
 }
